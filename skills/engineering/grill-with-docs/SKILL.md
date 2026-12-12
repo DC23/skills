@@ -46,10 +46,4 @@ For each qualifying term, append a candidate entry to `docs/DOMAIN_CANDIDATES.md
 
 ### Offer ADRs sparingly
 
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in `docs/agents/adr.md`.
+Only offer to create an ADR when the decision meets the rule in `docs/agents/adr.md` ("When to write an ADR"). If it doesn't, skip the ADR. Use the format in the same file.
