@@ -8,3 +8,4 @@ Changes from upstream:
 - Drops multi-context layout option (DC23 ecosystem is always single-context)
 - Adds seed files for `docs/handoffs/TEMPLATE.md`, `docs/agents/adr.md`, and `docs/agents/plans.md`
 - References DC23 skill names (`grill-with-docs`, `domain-review`, `begin-coding`) rather than mattpocock equivalents
+- `assets/adr.md` holds the "When to write an ADR" rule, the single source that `grill-with-docs`, `domain-review` and `project-handoff` point to

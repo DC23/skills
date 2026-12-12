@@ -56,10 +56,6 @@ Leave it in the file. Rejected entries prevent the same term being re-litigated 
 
 ### 4. ADR check
 
-After all entries are processed, consider whether any decisions made during this session meet the ADR threshold:
-
-1. Hard to reverse
-2. Surprising without context
-3. The result of a real trade-off
+After all entries are processed, consider whether any decisions made during this session meet the rule in `docs/agents/adr.md` ("When to write an ADR").
 
 If so, write the ADR to `docs/adr/` and update `docs/adr/INDEX.md`. Use the format in `docs/agents/adr.md`.
