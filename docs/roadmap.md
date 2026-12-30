@@ -6,7 +6,7 @@
 
 ## Vision
 
-A coding session has a shape: it starts, it runs, it ends. The skills in this ecosystem follow that shape explicitly. Invoking `session-start` is a declaration — *this is a coding session, get ready for that*. It bootstraps context from on-disk artefacts, loads behavioural conventions, and confirms the baseline test state. `project-handoff` closes the session, updating artefacts and writing a structured handoff document so the next session can pick up without re-deriving context.
+A coding session has a shape: it starts, it runs, it ends. The skills in this ecosystem follow that shape explicitly. Invoking `begin-coding` is a declaration — *this is a coding session, get ready for that*. It bootstraps context from on-disk artefacts, loads behavioural conventions, and confirms the baseline test state. `project-handoff` closes the session, updating artefacts and writing a structured handoff document so the next session can pick up without re-deriving context.
 
 This pairing is the core pattern. It is composable: other session types could have their own bookend skills without interference, and `CLAUDE.md` stays clean because session-specific conventions live in the skill, not the config file.
 
@@ -65,7 +65,7 @@ Status: implementation complete
 Design the artefact formats before any skill is written or updated. This phase is primarily a design and writing session, not implementation.
 
 1. **`DOMAIN_DICTIONARY.md` format** — define sections, distinguish the structure from a flat glossary, establish what moves here from `CONTEXT.md` and what doesn't. The name implies richer structure: entity relationships, concept definitions, and the *why* behind terminology choices, not just a vocabulary list.
-2. **Handoff doc template** — define the standard summary block (fields, location, length constraints). Stored as `docs/handoffs/TEMPLATE.md`. Both `project-handoff` and `session-start` depend on this being stable.
+2. **Handoff doc template** — define the standard summary block (fields, location, length constraints). Stored as `docs/handoffs/TEMPLATE.md`. Both `project-handoff` and `begin-coding` depend on this being stable.
 3. **ADR index format** — one-line entry per ADR: filename link plus searchable topics. Simple, but needs a canonical form before skills start maintaining it.
 
 ### Phase 2 — `setup-dc23-skills` and `to-issues` (DC23/skills#10)
