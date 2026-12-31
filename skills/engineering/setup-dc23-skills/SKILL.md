@@ -9,7 +9,7 @@ disable-model-invocation: true
 Scaffold the per-repo configuration that the DC23 engineering skills assume:
 
 - **Issue tracker** — where issues live (GitHub by default; local markdown is also supported)
-- **Triage labels** — the strings used for the five canonical triage roles
+- **Triage labels** — the strings used for the canonical triage roles: five states, three categories, and the `question` / `epic` markers
 - **Domain docs** — where `docs/DOMAIN_DICTIONARY.md` and ADRs live, and the consumer rules for reading them
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
@@ -49,13 +49,21 @@ Default posture: these skills were designed for GitHub. If a `git remote` points
 
 > Explainer: When the `triage` skill processes an incoming issue, it moves it through a state machine — needs evaluation, waiting on reporter, ready for an AFK-agent to pick up, ready for a human, or won't fix. To do that, it needs to apply labels (or the equivalent in your issue tracker) that match strings *you've actually configured*. If your repo already uses different label names (e.g. `bug:triage` instead of `needs-triage`), map them here so the skill applies the right ones instead of creating duplicates.
 
-The five canonical roles:
+The five canonical state roles:
 
 - `needs-triage` — maintainer needs to evaluate
 - `needs-info` — waiting on reporter
 - `ready-for-agent` — fully specified, AFK-ready (an agent can pick it up with no human context)
 - `ready-for-human` — needs human implementation
 - `wontfix` — will not be actioned
+
+Every triaged issue also carries one of three category roles:
+
+- `bug` — something is broken
+- `enhancement` — a feature or improvement requested by the community
+- `roadmap` — planned work initiated by the maintainer
+
+And two optional markers: `question` (parked in `needs-triage`, needs a grilling session) and `epic` (tracks sub-issues; no triage state).
 
 Default: each role's string equals its name. Ask the user if they want to override any. If their issue tracker has no existing labels, the defaults are fine.
 
@@ -132,7 +140,7 @@ Additionally, write these files silently (no user decision required — they are
 
 Do not overwrite any of these files if they already exist and contain user content — check first and skip or ask.
 
-**If GitHub is the chosen issue tracker, ensure the five canonical triage labels exist on the repo:**
+**If GitHub is the chosen issue tracker, ensure the five state labels exist on the repo:**
 
 1. Run `gh label list --json name --jq '[.[].name]'` to get the current label names.
 2. For each of the five label strings from the triage-labels mapping, check if it is already present.
@@ -157,6 +165,15 @@ Do not overwrite any of these files if they already exist and contain user conte
    | `bug`         | `d73a4a` | Something isn't working                  |
    | `enhancement` | `a2eeef` | A feature request from the community     |
    | `roadmap`     | `B090EB` | A planned feature on the project roadmap |
+
+   Same rule: skip any that already exist — do not update colour or description.
+
+**Also ensure the marker labels exist on the repo:**
+
+   | Label      | Colour   | Description                                                          |
+   |------------|----------|----------------------------------------------------------------------|
+   | `question` | `d876e3` | Further information is requested                                     |
+   | `epic`     | `8B5CF6` | A large body of work that can be broken down into smaller sub-issues |
 
    Same rule: skip any that already exist — do not update colour or description.
 

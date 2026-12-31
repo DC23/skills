@@ -1,6 +1,8 @@
 # Triage Labels
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+The skills speak in terms of canonical roles: five **state** roles, three **category** roles, and two extra markers. This file maps them to the actual label strings used in this repo's issue tracker. Every triaged issue carries exactly one state and one category.
+
+## State roles
 
 | Role | Label in our tracker | Meaning                                  |
 | ---- | -------------------- | ---------------------------------------- |
@@ -9,6 +11,23 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 | `ready-for-agent` | `ready-for-agent` | Fully specified, ready for an AFK agent  |
 | `ready-for-human` | `ready-for-human` | Requires human implementation            |
 | `wontfix`       | `wontfix`       | Will not be actioned                     |
+
+## Category roles
+
+| Role | Label in our tracker | Meaning                                              |
+| ---- | -------------------- | ---------------------------------------------------- |
+| `bug`         | `bug`         | Something is broken                                  |
+| `enhancement` | `enhancement` | A feature or improvement requested by the community  |
+| `roadmap`     | `roadmap`     | Planned work initiated by the maintainer             |
+
+## Other markers
+
+| Role | Label in our tracker | Meaning                                                      |
+| ---- | -------------------- | ------------------------------------------------------------ |
+| `question` | `question` | Parked in `needs-triage`: needs a grilling session before a state can be chosen |
+| `epic`     | `epic`     | Tracks a body of sub-issues; no triage state applies         |
+
+How each role is recorded (a label, a line in the issue file, ...) is described in `issue-tracker.md`.
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
