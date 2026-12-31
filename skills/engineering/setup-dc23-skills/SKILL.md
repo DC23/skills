@@ -9,7 +9,7 @@ disable-model-invocation: true
 Scaffold the per-repo configuration that the DC23 engineering skills assume:
 
 - **Issue tracker** — where issues live (GitHub by default; local markdown is also supported)
-- **Triage labels** — the strings used for the canonical triage roles: five states, three categories, and the `question` / `epic` markers
+- **Triage labels** — the strings used for the canonical triage roles: five states, three categories, and the `question` / `epic` / `deferred` markers
 - **Domain docs** — where `docs/DOMAIN_DICTIONARY.md` and ADRs live, and the consumer rules for reading them
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
@@ -63,7 +63,7 @@ Every triaged issue also carries one of three category roles:
 - `enhancement` — a feature or improvement requested by the community
 - `roadmap` — planned work initiated by the maintainer
 
-And two optional markers: `question` (parked in `needs-triage`, needs a grilling session) and `epic` (tracks sub-issues; no triage state).
+And three optional markers: `question` (parked in `needs-triage`, needs a grilling session), `epic` (tracks sub-issues; no triage state) and `deferred` (the maintainer is ignoring it for now; sits on top of any state).
 
 Default: each role's string equals its name. Ask the user if they want to override any. If their issue tracker has no existing labels, the defaults are fine.
 
@@ -172,8 +172,9 @@ Do not overwrite any of these files if they already exist and contain user conte
 
    | Label      | Colour   | Description                                                          |
    |------------|----------|----------------------------------------------------------------------|
-   | `question` | `d876e3` | Parked in needs-triage: needs a grilling session                      |
+   | `question` | `d876e3` | Parked in needs-triage: needs a grilling session                     |
    | `epic`     | `8B5CF6` | A large body of work that can be broken down into smaller sub-issues |
+   | `deferred` | `BFD4F2` | Acknowledged, but ignored for now: revisit later                     |
 
    Same rule: skip any that already exist — do not update colour or description.
 

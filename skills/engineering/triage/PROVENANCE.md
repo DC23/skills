@@ -9,3 +9,4 @@ Changes from upstream:
 - Step 1 (Gather context): skip `.out-of-scope/` check for `roadmap` issues
 - `OUT-OF-SCOPE.md`: guidance on optional ADR linkage when a rejection is grounded in an architectural decision
 - `/setup-matt-pocock-skills` reference → `/setup-dc23-skills`
+- Added the `deferred` flag: hidden from lists of available work but counted, and returned to `needs-triage` when un-deferred
