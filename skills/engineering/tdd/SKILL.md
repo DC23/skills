@@ -61,6 +61,8 @@ The human's value is in scoping and direction, not running commands:
 
 Never write test + implementation together. That's not TDD — it's code with an attached test.
 
+**Commits** — only when the user has asked for them. Commit at natural seams (a behaviour added, a bug fixed), not mechanically at every red-green cycle. Match the style of the recent `git log`. The message captures the behaviour added and any non-obvious design decision. If the issue tracker supports closing references (e.g. `Closes #31`), put one on the commit that completes the issue, and only that one.
+
 ## Vertical slices
 
 ```
