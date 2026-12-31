@@ -20,6 +20,10 @@ The status tag appears immediately after the filename link and before the topic 
 
 Topics should be enough to locate the plan without opening it — scope, key files, phase or feature name.
 
+## Closing a plan
+
+When a plan is finished or superseded, set its index tag to `[done]` and `git mv` it to `docs/plans/closed/`, keeping its file name (mirroring closed issues). Update the index link to the new path. A superseded plan gets a callout at the top saying what replaced it.
+
 ## Document structure
 
 Not prescribed. Write whatever structure suits the plan — task lists, decision trees, open questions, step-by-step approaches. The index entry is the only required convention.
