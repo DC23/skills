@@ -6,7 +6,7 @@ A personal collection of Claude Code skills, developed and maintained by DC23.
 
 Each skill lives in `skills/<name>/` and contains at minimum a `SKILL.md` — the instruction file loaded when the skill is invoked. Some skills include a `PROVENANCE.md` noting upstream sources.
 
-Skills installed into the Claude Code harness live in `.claude/skills/`. The `skills/` directory is the source of truth; `.claude/skills/` is a build artefact populated by the install script. Never edit `.claude/skills/` directly.
+Skills installed into the Claude Code harness live in `.claude/skills/`. The `skills/` directory is the source of truth; `.claude/skills/` is a build artefact populated by the `skills` CLI (see `README.md` for the command). Never edit `.claude/skills/` directly.
 
 ## Skill Structure
 
@@ -25,7 +25,7 @@ Frontmatter fields in `SKILL.md`:
 
 ## Working on Skills
 
-**Always edit `skills/`, never `.claude/skills/`.** Both directories contain `SKILL.md` files with identical names — `.claude/skills/` is what the harness invokes at runtime, but `skills/` is what gets edited. The install script propagates source changes to the installed copy. If an issue, brief, or acceptance criterion says "update both files", that is wrong — flag it and edit only the source.
+**Always edit `skills/`, never `.claude/skills/`.** Both directories contain `SKILL.md` files with identical names — `.claude/skills/` is what the harness invokes at runtime, but `skills/` is what gets edited. Source changes reach the installed copy only when the skills are reinstalled. If an issue, brief, or acceptance criterion says "update both files", that is wrong — flag it and edit only the source.
 
 Use `/skill-creator` to create, edit, evaluate, or benchmark skills. It handles the full lifecycle: drafting, evals, description optimisation, and packaging.
 
@@ -51,7 +51,7 @@ The `main` branch is protected — all changes must be made in a feature branch 
 
 The current PAT does not permit agents to create or manage pull requests. Push the feature branch and stop — the user handles PR creation, review, and merge.
 
-Releases follow semver. First update `VERSION` in `scripts/install-dc23-skills.sh` via a PR merged to main, then tag `vX.Y.Z` from the resulting main commit.
+Releases follow semver. Tag `vX.Y.Z` on the main commit to release, then push the tag. The tag is the only version record — there is no version in the repo to bump. See `docs/adr/0001-git-tags-as-only-version-record.md`.
 
 ## Conventions
 

@@ -12,7 +12,7 @@ A skill as it exists in `skills/engineering/<name>/` — the authoritative, edit
 **Status:** pending
 **Source:** docs/handoffs/2026-06-16-1600-triage-epic-46-claude-md.md
 
-A skill as it exists in `.claude/skills/<name>/` — the copy the harness invokes at runtime. Populated by the install script from the source skill. Never edited directly.
+A skill as it exists in `.claude/skills/<name>/` — the copy the harness invokes at runtime. Populated by the `skills` CLI from the source skill at a given git ref. Never edited directly.
 
 ## Agent Brief
 

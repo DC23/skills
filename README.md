@@ -2,6 +2,16 @@
 
 Personal collection of skills, tailored to how I work.
 
+## Installation
+
+Requires Node.js. Run from the root of the project you want to install into, replacing `vX.Y.Z` with a [released version](https://github.com/DC23/skills/tags):
+
+```bash
+npx skills add https://github.com/DC23/skills/tree/vX.Y.Z/skills/engineering --skill "*" --agent claude-code --yes
+```
+
+This installs every engineering skill at that version. To upgrade, run it again with a newer version. Change `--agent` to target a different agent.
+
 ## Engineering
 
 Skills for software development workflows. The priority is quality over speed, and staying in the loop on what the agent builds. See the [Engineering skills README](skills/engineering/README.md) for the thinking behind them.
