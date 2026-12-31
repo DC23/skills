@@ -36,9 +36,17 @@ Five **state** roles:
 
 Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
+One **flag**, separate from the category and state roles:
+
+- `deferred` — the maintainer has chosen to ignore this issue for now
+
+Only the maintainer decides to defer an issue or bring it back. The flag sits on top of any state role without replacing or removing it. A deferred issue with no state role is not an anomaly: don't "fix" it.
+
 These are canonical role names — the actual label strings used in the issue tracker may differ. The mapping should have been provided to you — run `/setup-dc23-skills` if not.
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time — flag transitions that look unusual and ask before proceeding.
+
+When the maintainer asks to un-defer an issue, remove `deferred` and move the issue to `needs-triage`, replacing any earlier state role, unless they say otherwise. The project has probably moved on, so treat earlier triage notes and agent briefs as background to recheck, not a current specification.
 
 ## Invocation
 
@@ -61,6 +69,8 @@ Show counts and a one-line summary per issue. Let the maintainer pick.
 
 Issues carrying the `epic` label must be excluded from all three buckets silently — epics represent already-considered bodies of work and require no triage state.
 
+Leave issues carrying the `deferred` label out of all three buckets, and out of any other list of available work (e.g. "what's ready for agents to pick up?"), whatever state role they have. Unlike epics, report how many were left out, e.g. "3 deferred, hidden". Show them only if the maintainer asks for them or names one directly.
+
 ## Triage a specific issue
 
 0. **Epic check.** If the issue carries the `epic` label, stop immediately. Epics track collections of sub-issues — their state is implied by sub-issue progress and the triage state machine does not apply. Tell the maintainer this and suggest working on the epic via `/grill-with-docs` or plan mode. Do not apply any labels or post any comment.
@@ -71,7 +81,7 @@ Issues carrying the `epic` label must be excluded from all three buckets silentl
 
 3. **Reproduce (bugs only).** Before any grilling, attempt reproduction: read the reporter's steps, trace the relevant code, run tests or commands. Report what happened — successful repro with code path, failed repro, or insufficient detail (a strong `needs-info` signal). A confirmed repro makes a much stronger agent brief.
 
-4. **Grill (if needed).** If the issue needs fleshing out, run a `/grill-with-docs` session. If the issue must be deferred because it requires further grilling or analysis before a state can be assigned, apply the `question` label in addition to `needs-triage`. This marks it as "parked, needs a session" — distinguishable from issues not yet looked at.
+4. **Grill (if needed).** If the issue needs fleshing out, run a `/grill-with-docs` session. If the issue has to be parked for a session because it requires further grilling or analysis before a state can be assigned, apply the `question` label in addition to `needs-triage`. This marks it as "parked, needs a session" — distinguishable from issues not yet looked at.
 
 5. **Apply the outcome:**
    - `ready-for-agent` — before writing a brief, assess whether the issue contains multiple distinct, independently-deliverable pieces. Signals: the body enumerates named deliverables or steps; acceptance criteria span concerns that could be verified independently; implementing everything would require an agent to hold a large, multi-domain context simultaneously. When those signals are present, ask the maintainer whether to run `/to-issues #N` first rather than silently writing a broad brief. If the maintainer declines or the issue is well-scoped, post an agent brief comment ([references/AGENT-BRIEF.md](references/AGENT-BRIEF.md)).
