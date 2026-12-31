@@ -1,6 +1,6 @@
 # Triage Labels
 
-The skills speak in terms of canonical roles: five **state** roles, three **category** roles, and two extra markers. This file maps them to the actual label strings used in this repo's issue tracker. Every triaged issue carries exactly one state and one category.
+The skills speak in terms of canonical roles: five **state** roles, three **category** roles, and three extra markers. This file maps them to the actual label strings used in this repo's issue tracker. Every triaged issue carries exactly one state and one category, except where a marker below says otherwise.
 
 ## State roles
 
@@ -26,6 +26,7 @@ The skills speak in terms of canonical roles: five **state** roles, three **cate
 | ---- | -------------------- | ------------------------------------------------------------ |
 | `question` | `question` | Parked in `needs-triage`: needs a grilling session before a state can be chosen |
 | `epic`     | `epic`     | Tracks a body of sub-issues; no triage state applies         |
+| `deferred` | `deferred` | Maintainer is ignoring this for now; sits on top of any state |
 
 How each role is recorded (a label, a line in the issue file, ...) is described in `issue-tracker.md`.
 
