@@ -39,7 +39,7 @@ Issues are tracked in GitHub Issues on `DC23/skills`. See `docs/agents/issue-tra
 
 ### Triage labels
 
-Uses the five canonical triage labels with default strings. See `docs/agents/triage-labels.md`.
+Uses the canonical state, category and marker labels with default strings. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 

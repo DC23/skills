@@ -4,6 +4,17 @@ How the engineering skills should write and maintain Architecture Decision Recor
 
 **If `docs/adr/` or `docs/adr/INDEX.md` don't exist, proceed silently.** Create them only when a decision actually warrants recording.
 
+## When to write an ADR
+
+This is the single source for the rule; skills that offer ADRs point here.
+
+Write an ADR only when the decision is **surprising without context**: a future reader would wonder "why did they do it this way?" Then it needs **one** of:
+
+- **(a) A costly decision.** It is **hard to reverse** (changing your mind later costs something real) and **the result of a real trade-off** (there were genuine alternatives, and one was picked for specific reasons).
+- **(b) A decision likely to be reopened.** The reason isn't visible in the code, so someone will propose the "obvious" alternative again. Typical causes: an external constraint (tool, platform, licence, data source), an alternative that looks better at first glance but was rejected, or a question already argued and settled.
+
+If the decision isn't surprising, skip the ADR, even if it is costly or was argued over. Plain preferences don't need one.
+
 ## Naming convention
 
 `NNNN-kebab-case-title.md` — four-digit zero-padded sequential number, e.g. `0001-description-format.md`. Files live in `docs/adr/`.
