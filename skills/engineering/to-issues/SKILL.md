@@ -61,6 +61,8 @@ Apply the triage label matching the slice type:
 - HITL slices → `ready-for-human`
 - AFK slices → `ready-for-agent`
 
+Also apply a category role: `roadmap`, since the slices break down planned work. If the source is an existing issue with a category (e.g. a `bug` broken into slices), use its category instead.
+
 Publish issues in dependency order (blockers first) so you can reference real issue identifiers in the "Blocked by" field.
 
 <issue-template>
