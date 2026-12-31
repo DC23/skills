@@ -172,7 +172,7 @@ Do not overwrite any of these files if they already exist and contain user conte
 
    | Label      | Colour   | Description                                                          |
    |------------|----------|----------------------------------------------------------------------|
-   | `question` | `d876e3` | Further information is requested                                     |
+   | `question` | `d876e3` | Parked in needs-triage: needs a grilling session                      |
    | `epic`     | `8B5CF6` | A large body of work that can be broken down into smaller sub-issues |
 
    Same rule: skip any that already exist — do not update colour or description.
