@@ -49,7 +49,7 @@ Single-context layout: `docs/DOMAIN_DICTIONARY.md`, `docs/adr/` for decisions. S
 
 The `main` branch is protected — all changes must be made in a feature branch and merged via pull request.
 
-The current PAT does not permit agents to create or manage pull requests. Push the feature branch and stop — the user handles PR creation, review, and merge.
+Agents may push a feature branch and open a pull request for it, then stop. The user reviews and merges every pull request: agents must not approve, merge, or enable auto-merge, even if the token permits it.
 
 Releases follow semver. Tag `vX.Y.Z` on the main commit to release, then push the tag. The tag is the only version record — there is no version in the repo to bump. See `docs/adr/0001-git-tags-as-only-version-record.md`.
 
