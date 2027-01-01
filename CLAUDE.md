@@ -4,14 +4,14 @@ A personal collection of Claude Code skills, developed and maintained by DC23.
 
 ## What This Repo Is
 
-Each skill lives in `skills/<name>/` and contains at minimum a `SKILL.md` — the instruction file loaded when the skill is invoked. Some skills include a `PROVENANCE.md` noting upstream sources.
+Each skill lives in `skills/<category>/<name>/` and contains at minimum a `SKILL.md` — the instruction file loaded when the skill is invoked. Some skills include a `PROVENANCE.md` noting upstream sources.
 
 Skills installed into the Claude Code harness live in `.claude/skills/`. The `skills/` directory is the source of truth; `.claude/skills/` is a build artefact populated by the `skills` CLI (see `README.md` for the command). Never edit `.claude/skills/` directly.
 
 ## Skill Structure
 
 ```
-skills/<name>/
+skills/<category>/<name>/
   SKILL.md        # Required. Frontmatter + workflow instructions.
   PROVENANCE.md   # Optional. Upstream attribution and licence notes.
 ```
