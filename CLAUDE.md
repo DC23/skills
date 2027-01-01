@@ -37,6 +37,8 @@ Use `/review-plugin` before installing any third-party skill.
 
 Issues are tracked in GitHub Issues on `DC23/skills`. See `docs/agents/issue-tracker.md`.
 
+Issues derived from the upstream skills repo go stale within months: recheck them against current upstream before acting.
+
 ### Triage labels
 
 Uses the canonical state, category and marker labels with default strings. See `docs/agents/triage-labels.md`.

@@ -46,7 +46,9 @@ These are canonical role names — the actual label strings used in the issue tr
 
 State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time — flag transitions that look unusual and ask before proceeding.
 
-When the maintainer asks to un-defer an issue, remove `deferred` and move the issue to `needs-triage`, replacing any earlier state role, unless they say otherwise. The project has probably moved on, so treat earlier triage notes and agent briefs as background to recheck, not a current specification.
+Before recommending an older issue's state or listing it as ready, ask whether it is still valid: is it still wanted, and do its details and any agent brief still hold? What counts as old depends on the project. If in doubt, suggest re-triage.
+
+When the maintainer asks to un-defer an issue, check that it is still valid, then recommend the most reasonable state with a one-line reason. Fall back to `needs-triage` if unclear. Confirm before changing labels, unless the maintainer has already named a state.
 
 ## Invocation
 
@@ -69,7 +71,7 @@ Show counts and a one-line summary per issue. Let the maintainer pick.
 
 Issues carrying the `epic` label must be excluded from all three buckets silently — epics represent already-considered bodies of work and require no triage state.
 
-Leave issues carrying the `deferred` label out of all three buckets, and out of any other list of available work (e.g. "what's ready for agents to pick up?"), whatever state role they have. Unlike epics, report how many were left out, e.g. "3 deferred, hidden". Show them only if the maintainer asks for them or names one directly.
+Leave issues carrying the `deferred` label out of all three buckets, and out of any other list of available work (e.g. "what's ready for agents to pick up?"), whatever state role they have. Unlike epics, report how many were left out, e.g. "3 deferred, hidden". Show them only if the maintainer asks for them or names one directly, with one exception: if a deferred issue blocks one you are listing, name it as the blocker.
 
 ## Triage a specific issue
 
