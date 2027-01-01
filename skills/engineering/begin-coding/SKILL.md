@@ -28,5 +28,6 @@ These conventions are in effect for the whole session, until `/project-handoff` 
 - **Before re-deriving past work**: check `docs/handoffs/INDEX.md`. If a prior handoff covers the topic, read its Summary block before asking the user.
 - **All implementation uses TDD**: red-green-refactor per `/tdd`. No implementation without a failing test.
 - **Domain vocabulary**: use terms from `docs/DOMAIN_DICTIONARY.md` consistently. Flag terms that appear repeatedly and may warrant a dictionary entry — they become candidates at handoff.
+- **Before starting an older issue**: check that it and any agent brief still hold. If in doubt, suggest `/triage` first.
 - **Before architectural decisions**: check `docs/adr/INDEX.md`. If a relevant ADR exists, read it before proceeding.
 - **If deeper session context is needed**: read the relevant handoff document in full. The narrative sections contain referenced artefacts, decisions, and context not captured in the Summary block.
