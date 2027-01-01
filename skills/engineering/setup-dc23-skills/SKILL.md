@@ -142,7 +142,7 @@ Do not overwrite any of these files if they already exist and contain user conte
 
 **If GitHub is the chosen issue tracker, ensure the five state labels exist on the repo:**
 
-1. Run `gh label list --json name --jq '[.[].name]'` to get the current label names.
+1. Run `gh label list --limit 1000 --json name,description` to get the current labels. (The default limit is 30, which can hide existing labels.)
 2. For each of the five label strings from the triage-labels mapping, check if it is already present.
 3. Create any that are missing with `gh label create`. Use these defaults:
 
@@ -156,7 +156,7 @@ Do not overwrite any of these files if they already exist and contain user conte
 
    Example: `gh label create "needs-triage" --color "F5A623" --description "Maintainer needs to evaluate this issue"`
 
-   Skip any label that already exists — do not update its colour or description.
+   Skip any label that already exists. The description check below covers those.
 
 **Also ensure the three category labels exist on the repo:**
 
@@ -166,7 +166,7 @@ Do not overwrite any of these files if they already exist and contain user conte
    | `enhancement` | `a2eeef` | A feature request from the community     |
    | `roadmap`     | `B090EB` | A planned feature on the project roadmap |
 
-   Same rule: skip any that already exist — do not update colour or description.
+   Same rule: skip any that already exist.
 
 **Also ensure the marker labels exist on the repo:**
 
@@ -176,10 +176,14 @@ Do not overwrite any of these files if they already exist and contain user conte
    | `epic`     | `8B5CF6` | A large body of work that can be broken down into smaller sub-issues |
    | `deferred` | `BFD4F2` | Acknowledged, but ignored for now: revisit later                     |
 
-   Same rule: skip any that already exist — do not update colour or description.
+   Same rule: skip any that already exist.
+
+**Then check the descriptions of labels that already existed.** Repos set up with an earlier version of this skill keep the old wording, which can misstate what a label now means. Compare each existing label's description with the tables above. If any differ, show the user the label, its current description and the template's, and ask which to update. The current wording may be deliberate, so change only what they approve, with `gh label edit "<label>" --description "<template description>"`. Leave colours alone: they carry no meaning for the skills.
+
+**If GitHub refuses a label change for lack of permission** (typically a 403, `Resource not accessible by personal access token`), don't retry or try the remaining labels: they will fail the same way. Carry on with the rest of the setup, then give the user the outstanding `gh label create` and `gh label edit` commands, with `--repo <owner>/<repo>`, to run from a login that can manage labels. Include only the description updates they approved.
 
 ### 5. Done
 
-Tell the user the setup is complete and which DC23 engineering skills will now read from these files: `to-issues`, `triage`, `project-handoff`, `grill-with-docs`, `domain-review`, `begin-coding`.
+Tell the user the setup is complete, or exactly which label changes are still outstanding, and which DC23 engineering skills will now read from these files: `to-issues`, `triage`, `project-handoff`, `grill-with-docs`, `domain-review`, `begin-coding`.
 
-Mention they can edit `docs/agents/*.md` directly later — re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Mention they can edit `docs/agents/*.md` directly later — re-running this skill is only necessary if they want to switch issue trackers, check the labels against updated templates, or restart from scratch.
