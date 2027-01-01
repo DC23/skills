@@ -4,14 +4,14 @@ A personal collection of Claude Code skills, developed and maintained by DC23.
 
 ## What This Repo Is
 
-Each skill lives in `skills/<name>/` and contains at minimum a `SKILL.md` — the instruction file loaded when the skill is invoked. Some skills include a `PROVENANCE.md` noting upstream sources.
+Each skill lives in `skills/<category>/<name>/` and contains at minimum a `SKILL.md` — the instruction file loaded when the skill is invoked. Some skills include a `PROVENANCE.md` noting upstream sources.
 
 Skills installed into the Claude Code harness live in `.claude/skills/`. The `skills/` directory is the source of truth; `.claude/skills/` is a build artefact populated by the `skills` CLI (see `README.md` for the command). Never edit `.claude/skills/` directly.
 
 ## Skill Structure
 
 ```
-skills/<name>/
+skills/<category>/<name>/
   SKILL.md        # Required. Frontmatter + workflow instructions.
   PROVENANCE.md   # Optional. Upstream attribution and licence notes.
 ```
@@ -49,7 +49,7 @@ Single-context layout: `docs/DOMAIN_DICTIONARY.md`, `docs/adr/` for decisions. S
 
 The `main` branch is protected — all changes must be made in a feature branch and merged via pull request.
 
-The current PAT does not permit agents to create or manage pull requests. Push the feature branch and stop — the user handles PR creation, review, and merge.
+Agents may push a feature branch and open a pull request for it, then stop. The user reviews and merges every pull request: agents must not approve, merge, or enable auto-merge, even if the token permits it.
 
 Releases follow semver. Tag `vX.Y.Z` on the main commit to release, then push the tag. The tag is the only version record — there is no version in the repo to bump. See `docs/adr/0001-git-tags-as-only-version-record.md`.
 
